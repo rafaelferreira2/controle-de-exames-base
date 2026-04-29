@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadastro - Controle de Exames</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body data-page="register">
+    <main class="auth-shell">
+      <section class="panel">
+        <div class="brand">
+          <strong>Controle de Exames</strong>
+          <span>Crie sua conta</span>
+        </div>
+        <h1>Cadastro</h1>
+        <p>Informe seus dados para acessar o controle de exames e consultas.</p>
+
+        <div class="message" data-message></div>
+
+        <form data-register-form novalidate>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" minlength="3" maxlength="100" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="idade">Idade</label>
+            <input id="idade" name="idade" type="number" min="0" max="999" inputmode="numeric" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" minlength="9" maxlength="64" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" minlength="6" maxlength="12" autocomplete="new-password" required />
+          </div>
+
+          <div class="actions">
+            <button type="submit">Cadastrar</button>
+            <a class="button secondary" href="/login">Entrar</a>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
