@@ -13,6 +13,49 @@ function normalize(value) {
   return typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : value;
 }
 
+function onlyDigits(value) {
+  return String(value || '').replace(/\D/g, '');
+}
+
+function formatDateMask(value) {
+  const digits = onlyDigits(value).slice(0, 8);
+
+  if (digits.length <= 2) {
+    return digits;
+  }
+
+  if (digits.length <= 4) {
+    return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  }
+
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}
+
+function formatTimeMask(value) {
+  const digits = onlyDigits(value).slice(0, 4);
+
+  if (digits.length <= 2) {
+    return digits;
+  }
+
+  return `${digits.slice(0, 2)}:${digits.slice(2)}`;
+}
+
+function applyMask(input, formatter) {
+  input.addEventListener('input', () => {
+    input.value = formatter(input.value);
+  });
+
+  input.addEventListener('blur', () => {
+    input.value = formatter(input.value);
+  });
+}
+
+function setupExamMasks(form) {
+  applyMask(form.elements.data, formatDateMask);
+  applyMask(form.elements.horario, formatTimeMask);
+}
+
 function onlyLettersAndSpaces(value) {
   return /^[\p{L}\s]+$/u.test(value);
 }
@@ -183,8 +226,8 @@ function validateLogin(values) {
 function validateExam(values) {
   const errors = [];
   const payload = {
-    data: normalize(values.data),
-    horario: normalize(values.horario),
+    data: formatDateMask(normalize(values.data)),
+    horario: formatTimeMask(normalize(values.horario)),
     nome: normalize(values.nome),
     medico: normalize(values.medico),
     instituicao: normalize(values.instituicao),
@@ -362,6 +405,7 @@ function setupExamsPage() {
   requireAuth();
   const form = qs('[data-exam-form]');
   const logoutButton = qs('[data-logout]');
+  setupExamMasks(form);
   logoutButton.addEventListener('click', logout);
 
   form.addEventListener('submit', async event => {
@@ -398,6 +442,7 @@ function setupEditExamPage() {
   const params = new URLSearchParams(window.location.search);
   const examId = params.get('id');
 
+  setupExamMasks(form);
   logoutButton.addEventListener('click', logout);
 
   if (!examId) {

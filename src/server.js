@@ -273,7 +273,7 @@ function htmlForSwaggerUi() {
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>Swagger - API de Controle de Exames e Consultas</title>
+    <title>Swagger - API de Controle de Exames e Consultas e Consultas</title>
     <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
   </head>
   <body>

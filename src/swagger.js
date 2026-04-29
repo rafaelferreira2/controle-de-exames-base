@@ -1,10 +1,10 @@
 const swaggerDocument = {
   openapi: '3.0.3',
   info: {
-    title: 'API de Controle de Exames e Consultas',
+    title: 'API de Controle de Exames e Consultas e Consultas',
     version: '1.0.0',
     description:
-      'API simples em Node.js para cadastro, login e controle de exames ou consultas. Os dados sao salvos somente em memoria.',
+      'API simples em Node.js para cadastro, login e Controle de Exames e Consultas ou consultas. Os dados sao salvos somente em memoria.',
   },
   servers: [
     {

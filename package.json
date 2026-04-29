@@ -1,7 +1,7 @@
 {
   "name": "controle-exames-consultas-api",
   "version": "1.0.0",
-  "description": "API em Node.js para controle de exames medicos e consultas a realizar.",
+  "description": "API em Node.js para Controle de Exames e Consultas medicos e consultas a realizar.",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

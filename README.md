@@ -1,6 +1,6 @@
-# API de Controle de Exames e Consultas
+# API de Controle de Exames e Consultas e Consultas
 
-API simples em JavaScript com Node.js para cadastro, login e controle de exames ou consultas a realizar.
+API simples em JavaScript com Node.js para cadastro, login e Controle de Exames e Consultas ou consultas a realizar.
 
 Os dados sao mantidos somente em memoria. Ao reiniciar a aplicacao, usuarios, sessoes e exames cadastrados sao perdidos.
 
@@ -12,11 +12,31 @@ npm start
 
 A API roda por padrao em `http://localhost:3000`.
 
-Paginas:
+## Paginas web
+
+A aplicacao tambem possui paginas web simples, com layout preto e verde, servidas pela propria API.
 
 - Login: `http://localhost:3000/login`
-- Cadastro: `http://localhost:3000/cadastro`
-- Exames e consultas: `http://localhost:3000/app/exames`
+- Cadastro de usuario: `http://localhost:3000/cadastro`
+- Cadastro e listagem de exames/consultas: `http://localhost:3000/app/exames`
+- Edicao de exame/consulta: `http://localhost:3000/app/exames/editar?id=<id-do-exame>`
+
+Fluxo das paginas:
+
+- A pagina de cadastro cria um usuario usando a rota `POST /usuarios`.
+- A pagina de login autentica o usuario usando a rota `POST /login`.
+- Apos o login, o token retornado pela API e salvo no `localStorage` do navegador.
+- A pagina de exames usa esse token para listar, cadastrar e excluir exames ou consultas.
+- A opcao de editar abre uma nova pagina com os dados do exame selecionado e envia as alteracoes para `PUT /exames/{id}`.
+- A opcao de excluir remove o exame selecionado usando `DELETE /exames/{id}`.
+
+As validacoes dos formularios seguem as mesmas regras da API:
+
+- Cadastro de usuario: nome, idade, email e senha obrigatorios.
+- Login: email e senha obrigatorios, com validacao de formato e tamanho.
+- Exames/consultas: data, horario, nome, medico e instituicao obrigatorios.
+- A data do exame ou consulta deve ser valida, estar no formato `dd/mm/aaaa` e ser igual a data atual ou uma data futura.
+- Somente o usuario autenticado pode listar, editar ou excluir os exames que ele mesmo cadastrou.
 
 Swagger:
 
